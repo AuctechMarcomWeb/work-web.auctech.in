@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Corecace — Sign in</title>
+    <meta name="description" content="Corecace — projects, time, attendance, pay and billing. Sign in to the admin panel or the employee app." />
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="shared/corecace-theme.css" />
+    <script src="config.js"></script>
+    <style>
+      html, body { margin: 0; }
+      .cc-auth { position: static; min-height: 100vh; }
+      .cc-auth-side { min-height: 100vh; box-sizing: border-box; }
+      .doors { display: grid; gap: 14px; }
+      .door {
+        position: relative; display: flex; align-items: center; gap: 16px; padding: 18px 18px; border-radius: 16px;
+        border: 1.5px solid #E2E8F0; background: #fff; text-decoration: none; color: #0F172A;
+        transition: border-color .15s, box-shadow .15s, transform .1s;
+      }
+      .door:hover { border-color: #F2711C; box-shadow: 0 10px 26px rgba(242, 113, 28, .14); }
+      .door:active { transform: scale(.99); }
+      .door .ico { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+      .door.admin .ico { background: #FFEDD5; color: #EA580C; }
+      .door.emp .ico { background: #DBEAFE; color: #2563EB; }
+      .door .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .cc-auth-card .door h2 { margin: 0 0 3px !important; font-size: 16.5px !important; font-weight: 800 !important; letter-spacing: -.02em !important; color: #0F172A !important; }
+      .door p { margin: 0; font-size: 13px; color: #64748B; line-height: 1.45; }
+      .door .go { margin-left: auto; color: #94A3B8; flex-shrink: 0; }
+      .door:hover .go { color: #F2711C; }
+      .door .go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+      .signed { position: absolute; top: 10px; right: 12px; font-size: 11px; font-weight: 700; color: #16A34A; }
+      .status { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: #64748B; margin-top: 20px; justify-content: center; width: 100%; text-align: center; }
+      .status .dot { width: 8px; height: 8px; border-radius: 50%; background: #CBD5E1; flex-shrink: 0; }
+      .status[data-state="checking"] .dot { background: #F59E0B; animation: blink 1.2s infinite; }
+      .status[data-state="up"] .dot { background: #22C55E; }
+      .status[data-state="down"] .dot { background: #EF4444; }
+      @keyframes blink { 50% { opacity: .3; } }
+      @media (prefers-reduced-motion: reduce) { .status .dot { animation: none !important; } .door { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="cc-auth">
+      <div class="cc-auth-side">
+        <div class="cc-auth-brand"><img src="brand/corecace-128.png" alt=""><div><div class="cc-auth-name">Corecace</div><div class="cc-auth-tag">Run the work. Pay people right.</div></div></div>
+        <div class="cc-auth-pitch">
+          <h1>Every project, person and payment — <span>in one place.</span></h1>
+          <p>Projects, time tracking, attendance, pay and client billing — together, so nothing slips through the cracks.</p>
+          <ul class="cc-feats">
+            <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><div><b>Projects that deliver</b><span>Milestones, deliverables and live timers — progress you can trust.</span></div></li>
+            <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/><path d="M17 11l2 2 4-4"/></svg></div><div><b>People and attendance</b><span>Shifts, leave, penalties and payouts — fair and on record.</span></div></li>
+            <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><div><b>Billing that keeps up</b><span>GST invoices, payments and recurring billing in one place.</span></div></li>
+          </ul>
+        </div>
+        <div class="cc-auth-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Secure sign-in · each person only sees what they’re allowed to</div>
+      </div>
+
+      <div class="cc-auth-main">
+        <div class="cc-auth-mobile-brand"><img src="brand/corecace-128.png" alt=""><b>Corecace</b></div>
+        <div class="cc-auth-card">
+          <h2>Welcome</h2>
+          <p class="cc-auth-sub">Choose where you want to sign in.</p>
+          <nav class="doors" aria-label="Choose an app">
+            <a class="door admin" href="admin/">
+              <span class="signed" id="state-admin"></span>
+              <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></div>
+              <div><h2>Admin panel</h2><p>Projects, people, payouts and billing.</p></div>
+              <span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+            </a>
+            <a class="door emp" href="employee/">
+              <span class="signed" id="state-employee"></span>
+              <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" /></svg></div>
+              <div><h2>Employee app</h2><p>Your tasks, time, attendance, leave and pay.</p></div>
+              <span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+            </a>
+          </nav>
+          <span class="status" id="status" data-state="checking" role="status"><span class="dot"></span><span id="status-text">Checking the server…</span></span>
+        </div>
+        <div class="cc-auth-copy">© <span id="yr"></span> Corecace</div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        document.getElementById("yr").textContent = new Date().getFullYear();
+        try {
+          if (localStorage.getItem("oment_jwt_admin"))
+            document.getElementById("state-admin").textContent = "Signed in";
+          if (localStorage.getItem("oment_jwt_employee"))
+            document.getElementById("state-employee").textContent = "Signed in";
+        } catch (e) {}
+
+        /* a password-reset link that landed here by mistake: send it on */
+        var q = location.search;
+        if (/[?&]reset=/.test(q)) {
+          location.replace(
+            (/[?&]app=admin\b/.test(q) ? "admin/" : "employee/") + q,
+          );
+          return;
+        }
+
+        var el = document.getElementById("status"),
+          txt = document.getElementById("status-text");
+        var base = window.OMENT_API_BASE;
+        if (!base) {
+          el.dataset.state = "down";
+          txt.textContent =
+            "Server address missing — set OMENT_API_BASE in config.js";
+          return;
+        }
+        var ctrl =
+          typeof AbortController !== "undefined" ? new AbortController() : null;
+        var slow = setTimeout(function () {
+          if (el.dataset.state === "checking")
+            txt.textContent =
+              "Waking the server up… (free hosting can take ~30 s)";
+        }, 4000);
+        var stop = setTimeout(function () {
+          if (ctrl) ctrl.abort();
+        }, 45000);
+        fetch(
+          base.replace(/\/+$/, "") + "/health",
+          ctrl ? { signal: ctrl.signal } : {},
+        )
+          .then(function (r) {
+            return r.json().then(function (j) {
+              return r.ok && j && j.ok;
+            });
+          })
+          .then(function (up) {
+            clearTimeout(slow);
+            clearTimeout(stop);
+            el.dataset.state = up ? "up" : "down";
+            txt.textContent = up
+              ? "Server online"
+              : "Server is up but the database is not connected";
+          })
+          .catch(function () {
+            clearTimeout(slow);
+            clearTimeout(stop);
+            el.dataset.state = "down";
+            txt.textContent =
+              "Can’t reach the server at " +
+              base +
+              " — is the backend running, and is this site in CORS_ORIGIN?";
+          });
+      })();
+    </script>
+  </body>
+</html> 
+
+
